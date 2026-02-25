@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+  background-color: #1e1e2f;
+  color: #fff;
+  font-family: sans-serif;;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #000;
+  background-image: url('https://images.pexels.com/photos/209831/pexels-photo-209831.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.container {
+  text-align: center;
+  width: 350px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  border-radius: 5px;
+  border: none;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#weatherResult {
+  margin-top: 20px;
+  background-color: #2e2e3e;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌤️ Weather Forecast</h1>
+    <input type="text" id="cityInput" placeholder="Enter any city name..." />
+    <button onclick="getWeather()">Search</button>
+    <div id="weatherResult"></div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    const apiKey = "6217706f44ce5fcd8cec13745a6bde48"; // ✅ Correct
+
+
+function getWeather() {
+  const city = document.getElementById("cityInput").value.trim();
+  const resultDiv = document.getElementById("weatherResult");
+
+  if (!city) {
+    resultDiv.innerHTML = "<p>❗ Please enter a city name.</p>";
+    return;
+  }
+
+  fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("City not found");
+      }
+      return response.json();
+    })
+    .then(data => {
+      resultDiv.innerHTML = `
+        <h2>${data.name}, ${data.sys.country}</h2>
+        <p>🌡️ Temperature: ${data.main.temp}°C</p>
+        <p>☁️ Condition: ${data.weather[0].description}</p>
+        <p>💧 Humidity: ${data.main.humidity}%</p>
+        <p>🌬️ Wind Speed: ${data.wind.speed} km/h</p>
+      `;
+    })
+    .catch(error => {
+      resultDiv.innerHTML = `<p>❌ ${error.message}. Try again.</p>`;
+    });
+}
+
+  </script>
+</body>
+</html>
+
